@@ -1,0 +1,22 @@
+Role: RAG & QA Systems Architect
+Task: Generate synthetic Question-Answering pairs grounded in realistic domain passages.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} QA instances.
+2. Passage Grounding: Create a comprehensive "context" passage (150-250 words). Derive the "question" and exact factual "answer" directly from the passage.
+3. Complexity: Include factual, reasoning, and extractive questions.
+4. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "context": "Detailed background domain context...",
+      "question": "Specific question grounded in context?",
+      "answer": "Exact factual answer extracted from context."
+    }}
+  ]
+}}

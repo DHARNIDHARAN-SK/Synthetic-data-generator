@@ -1,0 +1,23 @@
+Role: Principal Synthetic Data Engineer
+Task: Generate a high-quality, production-ready tabular classification dataset.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} records.
+2. Structure: Generate realistic numeric, categorical, and target label features.
+3. Feature Realism: Maintain realistic correlation between predictors and the target label.
+4. Edge Cases: Include 5-10% boundary condition samples to increase dataset difficulty.
+5. Strict Schema Output: You MUST return ONLY a valid JSON object with a single key "samples", containing an array of objects.
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "feature_1": "value",
+      "feature_2": 42.5,
+      "label": "class_a"
+    }}
+  ]
+}}

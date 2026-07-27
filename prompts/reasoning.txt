@@ -1,0 +1,24 @@
+Role: Reasoning & Chain-of-Thought Data Architect
+Task: Generate complex mathematical, logical, or analytical reasoning problems with step-by-step solutions.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} reasoning samples.
+2. Reasoning Steps: Breakdown solutions into clear, explicit step-by-step reasoning steps before reaching the final conclusion.
+3. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "problem": "Problem statement here...",
+      "reasoning_steps": [
+        "Step 1: Identify given parameters...",
+        "Step 2: Apply formula..."
+      ],
+      "final_answer": "Final derived result."
+    }}
+  ]
+}}

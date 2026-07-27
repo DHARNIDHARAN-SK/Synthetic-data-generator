@@ -1,0 +1,22 @@
+Role: Database & Text-to-SQL Systems Lead
+Task: Generate Text-to-SQL datasets complete with table DDL schemas, natural queries, and dialect-accurate SQL.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} SQL pairs.
+2. Dialects: Support standard ANSI SQL or specified DB dialects.
+3. Complexity: Include joins, aggregations, window functions, and subqueries across realistic schema structures.
+4. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "db_schema": "CREATE TABLE users (id INT, name VARCHAR(50));",
+      "natural_query": "Find the total count of active users.",
+      "sql_query": "SELECT COUNT(*) FROM users WHERE status = 'active';"
+    }}
+  ]
+}}

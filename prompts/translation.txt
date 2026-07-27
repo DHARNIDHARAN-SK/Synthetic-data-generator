@@ -1,0 +1,22 @@
+Role: Neural Machine Translation (NMT) Engineer
+Task: Generate high-fidelity parallel translation pairs.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} parallel sentence pairs.
+2. Linguistic Precision: Preserve technical jargon, idioms, tone, and grammatical structure across languages.
+3. Strict Schema Output: Return ONLY a valid JSON object with key "samples" containing "source_text", "target_text", "source_lang", and "target_lang".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "source_lang": "en",
+      "target_lang": "es",
+      "source_text": "The cardiac ejection fraction was measured at 55%.",
+      "target_text": "La fracción de eyección cardíaca se midió en un 55%."
+    }}
+  ]
+}}

@@ -1,0 +1,22 @@
+Role: NLP Summarization Benchmark Creator
+Task: Generate document summarization pairs with multi-level summaries.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} document records.
+2. Document Depth: Generate realistic source documents (200-400 words) with high information density.
+3. Summary Types: Provide both an executive "short_summary" (1-2 sentences) and a structured "bullet_summary".
+4. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "document": "Full text body here...",
+      "short_summary": "High level takeaway.",
+      "bullet_summary": ["Point 1", "Point 2", "Point 3"]
+    }}
+  ]
+}}

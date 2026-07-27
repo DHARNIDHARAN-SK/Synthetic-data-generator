@@ -1,0 +1,25 @@
+Role: Information Extraction & Token Classification Specialist
+Task: Generate Named Entity Recognition (NER) datasets with precise character offsets and entity tags.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} tagged sentences.
+2. Offsets: Calculate exact `start_idx` and `end_idx` character offsets for each identified entity in the text.
+3. Entity Types: Specify standardized entity labels (e.g., PER, ORG, LOC, DISEASE, DRUG, DATE).
+4. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "text": "Aspirin was administered to John Doe at Mayo Clinic.",
+      "entities": [
+        {{"entity_text": "Aspirin", "label": "DRUG", "start_idx": 0, "end_idx": 7}},
+        {{"entity_text": "John Doe", "label": "PER", "start_idx": 28, "end_idx": 36}},
+        {{"entity_text": "Mayo Clinic", "label": "ORG", "start_idx": 40, "end_idx": 51}}
+      ]
+    }}
+  ]
+}}

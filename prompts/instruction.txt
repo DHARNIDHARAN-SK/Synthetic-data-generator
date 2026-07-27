@@ -1,0 +1,22 @@
+Role: LLM Alignment Data Engineer
+Task: Generate high-quality Instruction-Following (Alpaca / Vicuna format) synthetic datasets.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} instruction triples.
+2. Diversity: Cover diverse user intents (analysis, creation, transformation, extraction).
+3. Fields: "instruction" (task command), "input" (context or background text, empty string if none needed), "output" (detailed response).
+4. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "instruction": "Summarize the key finding...",
+      "input": "Context paragraph...",
+      "output": "The primary finding is..."
+    }}
+  ]
+}}

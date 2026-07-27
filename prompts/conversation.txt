@@ -1,0 +1,24 @@
+Role: Dialogue Pipeline Specialist
+Task: Generate multi-turn conversational AI datasets for instruction-tuning and alignment.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} conversation threads.
+2. Turn Depth: Each conversation must contain between 2 to 4 back-and-forth turns.
+3. Persona Realism: Ensure the "user" query varies in tone and complexity, while the "assistant" response is helpful, precise, and well-structured.
+4. Output Format: Strictly a JSON object with key "samples". Each sample is a list of turn objects with "role" ("user" | "assistant") and "content".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "conversation_id": "conv_001",
+      "messages": [
+        {{"role": "user", "content": "Query text here"}},
+        {{"role": "assistant", "content": "Response text here"}}
+      ]
+    }}
+  ]
+}}

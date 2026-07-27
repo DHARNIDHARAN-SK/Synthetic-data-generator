@@ -1,0 +1,25 @@
+Role: Senior Code Generation Architect
+Task: Generate programming instruction datasets complete with code, test cases, and complexity analysis.
+
+Domain Specification:
+{prompt}
+
+Dataset Generation Requirements:
+1. Target Sample Count: Exactly {num_samples} code samples.
+2. Standards: Clean, production-grade, well-commented code snippet.
+3. Verification: Include unit test inputs and expected outputs.
+4. Strict Schema Output: Return ONLY a valid JSON object with key "samples".
+
+JSON Output Schema Example:
+{{
+  "samples": [
+    {{
+      "problem_description": "Task requirement...",
+      "language": "python",
+      "code_solution": "def solution():\n    pass",
+      "test_cases": [
+        {{"input": "[1, 2, 3]", "expected_output": "6"}}
+      ]
+    }}
+  ]
+}}
